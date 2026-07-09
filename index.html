@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<title>The Clear Path — Seeking Truth Through Knowledge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2E2313;
+  --ink-soft:#5B4A38;
+  --olive:#4C6338;
+  --olive-deep:#374427;
+  --gold:#9C7A3C;
+  --gold-soft:#D8B978;
+  --glass-fill: rgba(255,252,244,0.16);
+  --glass-fill-strong: rgba(255,252,244,0.28);
+  --glass-border: rgba(255,255,255,0.45);
+  --glass-shadow: 0 8px 32px rgba(74,58,32,0.14);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --mx: 50%;
+  --my: 0%;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  color:var(--ink);
+  font-family:'Lora', serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+  background: #EFE6D0;
+}
+
+/* ---------- ambient glass background ---------- */
+.bg-scene{position:fixed; inset:0; z-index:-2; overflow:hidden; background:linear-gradient(160deg,#F3ECD8 0%, #EAE0C4 45%, #E4DDC0 100%);}
+.blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:0.55; animation:drift 26s ease-in-out infinite alternate;}
+.blob-1{width:520px; height:520px; background:radial-gradient(circle, rgba(156,122,60,0.55), transparent 70%); top:-140px; left:-120px; animation-delay:0s;}
+.blob-2{width:460px; height:460px; background:radial-gradient(circle, rgba(76,99,56,0.45), transparent 70%); top:20%; right:-160px; animation-delay:6s;}
+.blob-3{width:400px; height:400px; background:radial-gradient(circle, rgba(216,185,120,0.5), transparent 70%); bottom:-120px; left:30%; animation-delay:12s;}
+.blob-4{width:380px; height:380px; background:radial-gradient(circle, rgba(91,74,56,0.28), transparent 70%); bottom:10%; right:15%; animation-delay:18s;}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1);}
+  100%{transform:translate(40px,-30px) scale(1.08);}
+}
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; color:var(--ink); letter-spacing:0.01em;}
+a{color:inherit; text-decoration:none;}
+.eyebrow{
+  font-family:'Inter', sans-serif;
+  font-size:0.72rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+.star{display:inline-block; width:14px; height:14px; vertical-align:middle;}
+
+/* ---------- glass utility ---------- */
+.glass{
+  background:linear-gradient(155deg, var(--glass-fill-strong), var(--glass-fill) 65%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.4);
+  position:relative;
+  isolation:isolate;
+  transition: box-shadow .4s ease, transform .4s ease;
+}
+.glass::before{
+  content:"";
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  background:
+    radial-gradient(480px circle at var(--mx) var(--my), rgba(255,255,255,0.38), transparent 62%),
+    linear-gradient(135deg, rgba(255,255,255,0.22), transparent 40%);
+}
+.glass::after{
+  content:"";
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+  border-top:1px solid rgba(255,255,255,0.55);
+  -webkit-mask:linear-gradient(#000,transparent 40%);
+  mask:linear-gradient(#000,transparent 40%);
+}
+
+/* ---------- ornament ---------- */
+.rule{display:flex; align-items:center; justify-content:center; gap:14px; margin:0 auto;}
+.rule .line{height:1px; width:56px; background:linear-gradient(90deg, transparent, var(--gold-soft));}
+.rule .line.right{background:linear-gradient(270deg, transparent, var(--gold-soft));}
+
+/* ---------- nav ---------- */
+header{position:fixed; top:18px; left:0; right:0; z-index:1000;}
+.nav-inner{
+  max-width:1120px; margin:0 auto; padding:14px 28px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600;}
+.brand svg{width:24px; height:24px; color:var(--olive-deep);}
+.brand-logo{height:38px; width:auto; display:block; filter:drop-shadow(0 2px 6px rgba(74,58,32,0.25));}
+nav.links{display:flex; gap:24px; font-family:'Inter',sans-serif; font-size:0.8rem; letter-spacing:0.03em;}
+nav.links a{position:relative; color:var(--ink-soft); padding:4px 0; transition:color .25s ease;}
+nav.links a:hover, nav.links a.active{color:var(--olive-deep);}
+nav.links a::after{content:""; position:absolute; left:0; bottom:-2px; height:1px; width:0%; background:var(--gold); transition:width .3s ease;}
+nav.links a:hover::after, nav.links a.active::after{width:100%;}
+.nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:8px; margin:-8px;}
+.nav-toggle svg{width:22px; height:22px; color:var(--ink); transition:transform .3s ease;}
+.nav-toggle.open svg{transform:rotate(90deg);}
+
+/* ---------- hero ---------- */
+.hero{position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:150px 24px 100px;}
+.hero-glass{padding:64px 48px; max-width:820px;}
+.hero-eyebrow{margin-bottom:20px; opacity:0; animation:riseIn .9s ease .1s forwards;}
+.hero h1{font-size:clamp(2.3rem, 5.4vw, 4rem); line-height:1.1; font-weight:500; opacity:0; animation:riseIn 1s ease .25s forwards;}
+.hero h1 em{font-style:italic; color:var(--olive-deep);}
+.hero p.sub{margin-top:24px; max-width:520px; margin-left:auto; margin-right:auto; color:var(--ink-soft); font-size:1.08rem; font-family:'Lora',serif; font-style:italic; opacity:0; animation:riseIn 1s ease .45s forwards;}
+.hero-cta{margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; opacity:0; animation:riseIn 1s ease .65s forwards;}
+@keyframes riseIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+
+.btn{font-family:'Inter',sans-serif; font-size:0.85rem; letter-spacing:0.03em; font-weight:600; padding:14px 28px; border-radius:var(--radius-sm); cursor:pointer; border:1px solid transparent; transition:all .3s ease; display:inline-flex; align-items:center; gap:8px;}
+.btn-primary{background:rgba(55,68,39,0.85); color:#F6F0E1; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.2);}
+.btn-primary:hover{background:var(--ink); transform:translateY(-2px); box-shadow:var(--glass-shadow);}
+.btn-ghost{background:var(--glass-fill); border:1px solid var(--glass-border); color:var(--ink); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);}
+.btn-ghost:hover{background:var(--glass-fill-strong); transform:translateY(-2px);}
+
+.hero-ornament{margin-top:60px; opacity:0; animation:riseIn 1.2s ease .85s forwards;}
+
+/* ---------- section shell ---------- */
+section{padding:100px 0;}
+.section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem); margin-top:14px;}
+.section-head p{color:var(--ink-soft); margin-top:16px; font-size:1.02rem;}
+.reveal{opacity:1; transform:none;}
+.reveal.pre{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+.reveal.pre.in{opacity:1; transform:translateY(0);}
+
+/* ---------- philosophy quote ---------- */
+.philosophy .wrap{display:flex; justify-content:center;}
+.philosophy-glass{text-align:center; max-width:780px; padding:56px 48px;}
+.philosophy .mark{font-family:'Amiri',serif; font-size:3.2rem; color:var(--gold-soft); line-height:1; display:block; margin-bottom:6px;}
+.philosophy blockquote{font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(1.25rem,2.4vw,1.6rem); color:var(--ink); line-height:1.55;}
+.philosophy cite{display:block; margin-top:24px; font-family:'Inter',sans-serif; font-style:normal; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ---------- start here roadmap ---------- */
+.roadmap{position:relative; max-width:640px; margin:0 auto; padding:36px; }
+.roadmap::before{content:""; position:absolute; left:59px; top:36px; bottom:36px; width:1px; background:repeating-linear-gradient(to bottom, var(--gold-soft) 0 6px, transparent 6px 12px);}
+.road-step{position:relative; padding-left:70px; padding-bottom:38px;}
+.road-step:last-child{padding-bottom:0;}
+.road-num{position:absolute; left:0; top:0; width:48px; height:48px; border-radius:50%; background:var(--glass-fill-strong); border:1px solid var(--glass-border); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--olive-deep); font-weight:600;}
+.road-step h4{font-size:1.28rem; margin-bottom:6px;}
+.road-step p{color:var(--ink-soft); font-size:0.96rem;}
+
+/* ---------- categories grid ---------- */
+.cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.cat-card{padding:34px 28px; transition:transform .35s ease, background .35s ease;}
+.cat-card:hover{transform:translateY(-6px); background:var(--glass-fill-strong);}
+.cat-card svg{width:28px; height:28px; color:var(--olive-deep); margin-bottom:16px;}
+.cat-card h3{font-size:1.35rem; margin-bottom:8px;}
+.cat-card ul{list-style:none; margin-top:14px; display:flex; flex-wrap:wrap; gap:8px 10px;}
+.cat-card li{font-family:'Inter',sans-serif; font-size:0.74rem; color:var(--ink-soft); border:1px solid var(--glass-border); background:rgba(255,255,255,0.25); padding:4px 10px; border-radius:20px;}
+
+/* ---------- reading shelf ---------- */
+.shelf-wrap{position:relative;}
+.featured-book{display:flex; align-items:center; gap:32px; padding:36px 40px; margin-bottom:36px;}
+.featured-book .cover{
+  flex-shrink:0; width:96px; height:130px; border-radius:10px; overflow:hidden;
+  background:linear-gradient(160deg, var(--olive-deep), var(--olive) 60%, #2E3A20);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(46,58,32,0.35);
+  border:1px solid rgba(255,255,255,0.25);
+}
+.featured-book .cover svg{width:34px; height:34px; color:var(--gold-soft);}
+.featured-book .details{flex:1;}
+.featured-tag{display:inline-flex; align-items:center; gap:6px; font-family:'Inter',sans-serif; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--olive-deep); background:rgba(76,99,56,0.14); border:1px solid rgba(76,99,56,0.25); padding:5px 12px; border-radius:20px; margin-bottom:12px;}
+.featured-book h3{font-size:1.7rem;}
+.featured-book .author{font-family:'Inter',sans-serif; font-size:0.85rem; color:var(--ink-soft); margin-top:4px;}
+.progress-track{margin-top:16px; height:6px; border-radius:6px; background:rgba(74,58,32,0.12); overflow:hidden; max-width:320px;}
+.progress-fill{height:100%; width:42%; background:linear-gradient(90deg, var(--gold), var(--olive-deep)); border-radius:6px;}
+.progress-label{margin-top:8px; font-family:'Inter',sans-serif; font-size:0.72rem; color:var(--ink-soft); letter-spacing:0.03em;}
+
+.shelf{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.shelf-col{padding:28px 26px;}
+.shelf-col h4{font-family:'Inter',sans-serif; font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid rgba(74,58,32,0.14);}
+.book-row{display:flex; align-items:center; gap:12px; padding:9px 0; font-size:0.94rem; border-bottom:1px dashed rgba(74,58,32,0.12);}
+.book-row:last-child{border-bottom:none;}
+.book-row svg{width:16px; height:16px; flex-shrink:0; color:var(--gold);}
+.book-row span.author{display:block; font-size:0.76rem; color:var(--ink-soft); font-family:'Inter',sans-serif;}
+
+/* ---------- scholars ---------- */
+.scholar-scroll{display:flex; gap:20px; overflow-x:auto; padding:8px 4px 24px; scroll-snap-type:x mandatory;}
+.scholar-scroll::-webkit-scrollbar{height:5px;}
+.scholar-scroll::-webkit-scrollbar-thumb{background:var(--gold-soft); border-radius:10px;}
+.scholar-card{scroll-snap-align:start; flex:0 0 210px; padding:28px 22px; text-align:center;}
+.scholar-medal{width:54px; height:54px; margin:0 auto 16px; border-radius:50%; border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.3);}
+.scholar-medal svg{width:22px; height:22px; color:var(--gold);}
+.scholar-card h4{font-size:1.1rem;}
+.scholar-card p{font-family:'Inter',sans-serif; font-size:0.72rem; color:var(--ink-soft); letter-spacing:0.04em; margin-top:6px;}
+
+/* ---------- journal ---------- */
+.journal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.journal-card{padding:28px 24px; position:relative;}
+.journal-card::before{content:"";position:absolute; top:20px; left:24px; width:30px; height:5px; background:var(--gold-soft); opacity:.6; border-radius:4px;}
+.journal-date{display:block; margin-top:14px; font-family:'Inter',sans-serif; font-size:0.7rem; letter-spacing:0.08em; color:var(--gold); text-transform:uppercase;}
+.journal-card p.entry{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; margin-top:12px; color:var(--ink);}
+
+/* ---------- essays ---------- */
+.essay-list{padding:10px; display:flex; flex-direction:column; gap:6px;}
+.essay-row{display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:20px 22px; border-radius:var(--radius-sm); cursor:pointer; transition:background .3s ease, transform .3s ease;}
+.essay-row:hover{background:rgba(255,255,255,0.35); transform:translateX(6px);}
+.essay-title{font-family:'Cormorant Garamond',serif; font-size:1.35rem;}
+.essay-meta{font-family:'Inter',sans-serif; font-size:0.74rem; color:var(--ink-soft); white-space:nowrap;}
+
+/* ---------- newsletter ---------- */
+.newsletter{padding:64px 48px; text-align:center; max-width:640px; margin:0 auto;}
+.newsletter .seal{width:58px; height:58px; margin:0 auto 22px; border-radius:50%; background:rgba(55,68,39,0.85); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(55,68,39,0.35);}
+.newsletter .seal svg{width:24px; height:24px; color:var(--gold-soft);}
+.newsletter h2{font-size:1.9rem;}
+.newsletter p{color:var(--ink-soft); margin:14px 0 30px;}
+.news-form{display:flex; gap:10px; max-width:400px; margin:0 auto; flex-wrap:wrap; justify-content:center;}
+.news-form input{flex:1; min-width:200px; padding:13px 18px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.35); font-family:'Lora',serif; font-size:0.94rem; color:var(--ink); border-radius:var(--radius-sm); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
+.news-form input::placeholder{color:var(--ink-soft);}
+.news-form input:focus{outline:none; border-color:var(--gold);}
+.news-note{margin-top:16px; font-size:0.76rem; font-family:'Inter',sans-serif; color:var(--ink-soft); opacity:.9;}
+.news-success{display:none; font-family:'Inter',sans-serif; font-size:0.9rem; color:var(--olive-deep); margin-top:6px;}
+
+/* ---------- footer ---------- */
+footer{padding:60px 0 34px;}
+.foot-glass{padding:56px 44px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:42px; border-bottom:1px solid rgba(74,58,32,0.14);}
+.foot-brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--ink);}
+.foot-brand svg{width:22px; height:22px; color:var(--olive-deep);}
+.foot-brand .brand-logo{height:34px;}
+.foot-grid p{margin-top:16px; font-size:0.88rem; color:var(--ink-soft); max-width:280px;}
+.foot-col h5{font-family:'Inter',sans-serif; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;}
+.foot-col a{display:block; font-size:0.88rem; color:var(--ink-soft); margin-bottom:10px; transition:color .2s ease;}
+.foot-col a:hover{color:var(--ink);}
+.foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-family:'Inter',sans-serif; font-size:0.76rem; color:var(--ink-soft); flex-wrap:wrap; gap:12px;}
+
+/* ---------- responsive ---------- */
+
+/* Tablet */
+@media (max-width:900px){
+  .wrap{padding:0 24px;}
+  section{padding:80px 0;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .shelf{grid-template-columns:1fr; gap:16px;}
+  .journal-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .featured-book{flex-direction:column; text-align:center; padding:32px 28px;}
+  .progress-track{margin-left:auto; margin-right:auto;}
+  .roadmap::before{left:35px;}
+  .hero{min-height:88vh; padding:130px 24px 80px;}
+}
+
+/* Mobile nav switches to a slide-down glass panel */
+@media (max-width:720px){
+  .nav-toggle{display:block;}
+  nav.links{
+    display:flex; flex-direction:column; gap:4px;
+    position:absolute; top:calc(100% + 10px); left:0; right:0;
+    background:rgba(255,252,244,0.55);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    padding:10px;
+    box-shadow:var(--glass-shadow);
+    max-height:0; overflow:hidden; opacity:0;
+    pointer-events:none;
+    transition:max-height .35s ease, opacity .3s ease, padding .35s ease;
+  }
+  nav.links.open{max-height:420px; opacity:1; padding:10px; pointer-events:auto;}
+  nav.links a{padding:13px 14px; border-radius:10px; font-size:0.92rem;}
+  nav.links a:active, nav.links a.active{background:rgba(76,99,56,0.1);}
+  nav.links a::after{display:none;}
+  header{top:14px;}
+  .nav-inner{padding:10px 16px;}
+}
+
+/* Phones */
+@media (max-width:640px){
+  section{padding:64px 0;}
+  .wrap{padding:0 18px;}
+  .hero{min-height:auto; padding:110px 16px 56px;}
+  .hero-glass, .philosophy-glass, .newsletter, .foot-glass{padding:32px 22px;}
+  .hero-cta{flex-direction:column; width:100%;}
+  .hero-cta .btn{width:100%; justify-content:center;}
+  .section-head{margin-bottom:40px;}
+  .blob{filter:blur(50px); opacity:0.65;}
+  .blob-1,.blob-2,.blob-3,.blob-4{width:340px; height:340px;}
+  .blob-1{top:-60px; left:-100px;}
+  .blob-2{top:30%; right:-140px;}
+  .blob-3{bottom:-40px; left:10%;}
+  .blob-4{bottom:22%; right:-80px;}
+
+  .cat-grid{grid-template-columns:1fr; gap:14px;}
+  .cat-card{padding:26px 22px;}
+
+  .roadmap{padding:24px 20px 24px 8px;}
+  .roadmap::before{left:27px;}
+  .road-step{padding-left:56px; padding-bottom:30px;}
+  .road-num{width:40px; height:40px; font-size:1.05rem;}
+  .road-step h4{font-size:1.15rem;}
+
+  .featured-book{padding:26px 20px; gap:20px;}
+  .featured-book .cover{width:80px; height:108px;}
+  .featured-book h3{font-size:1.4rem;}
+
+  .shelf-col{padding:22px 20px;}
+
+  .scholar-card{flex:0 0 168px; padding:22px 16px;}
+
+  .journal-grid{gap:16px;}
+  .journal-card{padding:24px 20px;}
+
+  .essay-row{flex-direction:column; align-items:flex-start; gap:4px; padding:16px 16px;}
+  .essay-title{font-size:1.2rem;}
+
+  .news-form{flex-direction:column;}
+  .news-form input, .news-form .btn{width:100%;}
+
+  .foot-grid{grid-template-columns:1fr; gap:28px; text-align:left;}
+  .foot-bottom{flex-direction:column; align-items:flex-start; gap:6px;}
+}
+
+@media (max-width:380px){
+  .hero h1{font-size:2rem;}
+  .brand{font-size:1.1rem;}
+  .brand svg{width:20px; height:20px;}
+  .brand-logo{height:32px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  html{scroll-behavior:auto;}
+}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="bg-scene">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header id="siteHeader">
+  <div class="nav-inner glass">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="logo.png" alt="Shahiyaa Izaz logo">
+      The Clear Path
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#start-here">Start Here</a>
+      <a href="#articles">Articles</a>
+      <a href="#shelf">Reading</a>
+      <a href="#scholars">Scholars</a>
+      <a href="#journal">Journal</a>
+      <a href="#essays">Essays</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div id="top" class="hero">
+  <div class="hero-glass glass">
+    <span class="eyebrow hero-eyebrow">A Lifelong Knowledge Library</span>
+    <h1>Seeking Truth <em>Through Knowledge</em></h1>
+    <p class="sub">Learning Islam one question at a time — with sincerity, evidence, and clarity.</p>
+
+    <div class="hero-cta">
+      <a href="#articles" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z"/><path d="M18 4v16"/></svg>
+        Read Articles
+      </a>
+      <a href="#start-here" class="btn btn-ghost">Start Here →</a>
+    </div>
+
+    <div class="hero-ornament">
+      <div class="rule"><span class="line"></span>
+        <svg class="star" viewBox="0 0 24 24" fill="#9C7A3C"><path d="M12 2 L13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg>
+      <span class="line right"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section class="philosophy">
+  <div class="wrap">
+    <div class="philosophy-glass glass">
+      <span class="mark">"</span>
+      <blockquote>
+        I am not a scholar. I am a lifelong student of Islam who studies, reflects, and writes in simple language —
+        relying on authentic sources and respecting the diversity of recognized scholarly opinion.
+      </blockquote>
+      <cite>A Note Before You Begin</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START HERE ============ -->
+<section id="start-here">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">New Here?</span>
+      <h2>Start with the basics</h2>
+      <p>A gentle roadmap for anyone approaching Islam for the first time — or returning to it after time away.</p>
+    </div>
+
+    <div class="roadmap glass reveal">
+      <div class="road-step"><div class="road-num">1</div><h4>What is Islam?</h4><p>A short, plain-language introduction to the faith and its core idea.</p></div>
+      <div class="road-step"><div class="road-num">2</div><h4>Who is Allah?</h4><p>Understanding the nature and attributes of the One being worshipped.</p></div>
+      <div class="road-step"><div class="road-num">3</div><h4>Why were humans created?</h4><p>The purpose behind existence, in simple terms.</p></div>
+      <div class="road-step"><div class="road-num">4</div><h4>Who was Prophet Muhammad ﷺ?</h4><p>His life, character, and role as the final messenger.</p></div>
+      <div class="road-step"><div class="road-num">5</div><h4>What is the Qur'an?</h4><p>The final revelation — how it was preserved and why it matters.</p></div>
+      <div class="road-step"><div class="road-num">6</div><h4>What happens after death?</h4><p>A brief look at the hereafter and why this life matters.</p></div>
+      <div class="road-step"><div class="road-num">7</div><h4>The Five Pillars</h4><p>The five acts of worship that structure a Muslim's life.</p></div>
+      <div class="road-step"><div class="road-num">8</div><h4>Daily Prayer</h4><p>A practical walkthrough of salah, step by step.</p></div>
+      <div class="road-step"><div class="road-num">9</div><h4>Where should I begin?</h4><p>A simple next step, whatever your starting point.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTICLE CATEGORIES ============ -->
+<section id="articles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Library</span>
+      <h2>Explore by category</h2>
+      <p>Every topic presented with evidence — and where scholars differ, explained respectfully rather than as a single view.</p>
+    </div>
+
+    <div class="cat-grid reveal">
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>Faith</h3>
+        <ul><li>Tawheed</li><li>Shirk</li><li>Iman</li><li>Angels</li><li>Prophets</li><li>Day of Judgment</li></ul>
+      </div>
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v6M6 21h12M8 21c0-5 1.5-8 4-8s4 3 4 8"/></svg>
+        <h3>Worship</h3>
+        <ul><li>Salah</li><li>Wudu</li><li>Fasting</li><li>Zakat</li><li>Hajj</li></ul>
+      </div>
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+        <h3>Character</h3>
+        <ul><li>Patience</li><li>Gratitude</li><li>Anger</li><li>Honesty</li><li>Humility</li><li>Forgiveness</li></ul>
+      </div>
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg>
+        <h3>Society</h3>
+        <ul><li>Why families break</li><li>Materialism</li><li>Social media</li><li>Pride</li><li>Gossip</li><li>Envy</li></ul>
+      </div>
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+        <h3>Misconceptions</h3>
+        <ul><li>Is Islam difficult?</li><li>Islam and science</li><li>Why suffering exists</li><li>Does Allah forgive all?</li></ul>
+      </div>
+      <div class="cat-card glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v13H8l-4 4V4Z"/></svg>
+        <h3>Questions Muslims Ask</h3>
+        <ul><li>Losing motivation</li><li>Khushu' in prayer</li><li>Why make dua?</li><li>Is music haram?</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READING SHELF ============ -->
+<section id="shelf" class="shelf-wrap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reading Notes</span>
+      <h2>What I'm studying right now</h2>
+      <p>A running record of books, summaries, and the lessons taken from each — my second brain, kept in the open.</p>
+    </div>
+
+    <div class="featured-book glass reveal">
+      <div class="cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/></svg>
+      </div>
+      <div class="details">
+        <span class="featured-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Currently Reading
+        </span>
+        <h3>Purification of the Heart</h3>
+        <p class="author">Shaykh Hamza Yusuf — a study of the diseases of the heart and their cures, drawn from Imam al-Mawlud's Matharat al-Qulub</p>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <p class="progress-label">On the chapter about envy (hasad) — notes going up soon</p>
+      </div>
+    </div>
+
+    <div class="shelf reveal">
+      <div class="shelf-col glass">
+        <h4>Also Reading</h4>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>Al-Ghazali's Ihya, Book I<span class="author">Imam al-Ghazali</span></div></div>
+      </div>
+      <div class="shelf-col glass">
+        <h4>Finished</h4>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><div>The Sealed Nectar<span class="author">Safi-ur-Rahman al-Mubarakpuri</span></div></div>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><div>Riyad as-Salihin<span class="author">Imam al-Nawawi</span></div></div>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg><div>In the Early Hours<span class="author">Khurram Murad</span></div></div>
+      </div>
+      <div class="shelf-col glass">
+        <h4>Planned</h4>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><div>Tafsir Ibn Kathir (abridged)<span class="author">Ibn Kathir</span></div></div>
+        <div class="book-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><div>Madarij al-Salikin<span class="author">Ibn al-Qayyim</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHOLARS ============ -->
+<section id="scholars">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Scholar Library</span>
+      <h2>Voices across the centuries</h2>
+      <p>Brief, accessible introductions to respected scholars from different eras and schools of thought.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="scholar-scroll reveal">
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Imam Abu Hanifa</h4><p>Founder, Hanafi School</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Imam Malik</h4><p>Founder, Maliki School</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Imam al-Shafi'i</h4><p>Founder, Shafi'i School</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Ahmad ibn Hanbal</h4><p>Founder, Hanbali School</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Imam al-Ghazali</h4><p>Theologian &amp; Jurist</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Ibn Taymiyyah</h4><p>Theologian &amp; Reformer</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Ibn al-Qayyim</h4><p>Spiritual Writer</p></div>
+      <div class="scholar-card glass"><div class="scholar-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2 13.8 8.6 20.4 10 13.8 11.4 12 18 10.2 11.4 3.6 10 10.2 8.6 Z"/></svg></div><h4>Al-Nawawi</h4><p>Hadith Scholar</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section id="journal">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Journal</span>
+      <h2>Honest reflections, not polished essays</h2>
+      <p>A more personal notebook — the small realizations that don't always make it into a full article.</p>
+    </div>
+
+    <div class="journal-grid reveal">
+      <div class="journal-card glass">
+        <span class="journal-date">Reflections after Fajr</span>
+        <p class="entry">"There is a stillness right after Fajr that the rest of the day never quite offers again."</p>
+      </div>
+      <div class="journal-card glass">
+        <span class="journal-date">A verse that changed me</span>
+        <p class="entry">"Indeed, with hardship comes ease — I used to read it as a promise. Now I read it as a pattern."</p>
+      </div>
+      <div class="journal-card glass">
+        <span class="journal-date">Notes from Purification of the Heart</span>
+        <p class="entry">"Shaykh Hamza Yusuf's chapter on envy made me realize how quietly this disease hides in comparison."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEEKLY ESSAYS ============ -->
+<section id="essays">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Weekly Essays</span>
+      <h2>Longer reads, for a quiet afternoon</h2>
+      <p>2,000–5,000 words each — written slowly, for readers willing to sit with an idea.</p>
+    </div>
+
+    <div class="essay-list glass reveal">
+      <div class="essay-row"><span class="essay-title">Why We Lost Our Inner Peace</span><span class="essay-meta">18 min · Character</span></div>
+      <div class="essay-row"><span class="essay-title">The Disease of Showing Off</span><span class="essay-meta">14 min · Character</span></div>
+      <div class="essay-row"><span class="essay-title">Why Knowledge Comes Before Action</span><span class="essay-meta">21 min · Faith</span></div>
+      <div class="essay-row"><span class="essay-title">The Forgotten Value of Silence</span><span class="essay-meta">12 min · Society</span></div>
+      <div class="essay-row"><span class="essay-title">Living With the Qur'an</span><span class="essay-meta">19 min · Qur'an</span></div>
+      <div class="essay-row"><span class="essay-title">The Crisis of Attention</span><span class="essay-meta">16 min · Society</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="newsletter glass reveal">
+      <div class="seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h16v12H4z"/><path d="M4 6l8 7 8-7"/></svg>
+      </div>
+      <h2>One verse. One hadith. One lesson.</h2>
+      <p>A short weekly letter — one verse, one hadith, one lesson, one practical action, one recommended reading. Nothing more.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" required placeholder="you@example.com" id="newsEmail" aria-label="Email address">
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+      <p class="news-success" id="newsSuccess">You're on the list — the first letter arrives this Friday.</p>
+      <p class="news-note">No advertisements. No clutter. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-glass glass">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand">
+            <img class="brand-logo" src="logo.png" alt="Shahiyaa Izaz logo">
+            The Clear Path
+          </div>
+          <p>A lifelong knowledge library — one thoughtful article at a time, grounded in authentic sources and written in plain language.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Learn</h5>
+          <a href="#start-here">Start Here</a>
+          <a href="#articles">Articles</a>
+          <a href="#shelf">Reading Notes</a>
+          <a href="#scholars">Scholar Library</a>
+        </div>
+        <div class="foot-col">
+          <h5>Read</h5>
+          <a href="#journal">Journal</a>
+          <a href="#essays">Weekly Essays</a>
+          <a href="#newsletter">Newsletter</a>
+        </div>
+        <div class="foot-col">
+          <h5>About</h5>
+          <a href="#top">About the Author</a>
+          <a href="#newsletter">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 The Clear Path. Written with humility, always open to correction.</span>
+        <span>Made with care, one page at a time.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section[id], #top');
+const navLinks = document.querySelectorAll('nav.links a');
+const navObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+id));
+    }
+  });
+},{ rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s=>navObserver.observe(s));
+
+const revealEls = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{ threshold:0.1, rootMargin:'0px 0px -10% 0px' });
+
+  revealEls.forEach(el=>{
+    el.classList.add('pre');   // opt into the hidden starting state
+    revealObserver.observe(el);
+  });
+
+  // Safety net: if anything is still hidden after 2s (observer glitch,
+  // element never fully enters view, etc.), reveal it anyway.
+  setTimeout(()=>{
+    revealEls.forEach(el=>el.classList.add('in'));
+  }, 2000);
+}
+// If IntersectionObserver isn't supported at all, elements simply
+// stay in their default visible state — no animation, but never blank.
+
+const navToggle = document.getElementById('navToggle');
+const navLinksEl = document.getElementById('navLinks');
+navToggle.addEventListener('click', ()=>{
+  const isOpen = navLinksEl.classList.toggle('open');
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+});
+navLinksEl.addEventListener('click', (e)=>{
+  if(e.target.tagName === 'A'){
+    navLinksEl.classList.remove('open');
+    navToggle.classList.remove('open');
+  }
+});
+window.addEventListener('resize', ()=>{
+  if(window.innerWidth > 720){
+    navLinksEl.classList.remove('open');
+    navToggle.classList.remove('open');
+  }
+});
+
+const newsForm = document.getElementById('newsForm');
+const newsSuccess = document.getElementById('newsSuccess');
+newsForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  newsForm.style.display = 'none';
+  newsSuccess.style.display = 'block';
+});
+
+/* Glass specular highlight that follows the pointer (or gently drifts
+   on touch devices), giving panels a light-reflecting, Vision Pro feel. */
+(function(){
+  const root = document.documentElement;
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+  let raf = null, tx = 50, ty = 0;
+  function apply(){
+    root.style.setProperty('--mx', tx + '%');
+    root.style.setProperty('--my', ty + '%');
+    raf = null;
+  }
+  function onMove(e){
+    const x = ('touches' in e && e.touches.length) ? e.touches[0].clientX : e.clientX;
+    const y = ('touches' in e && e.touches.length) ? e.touches[0].clientY : e.clientY;
+    if (typeof x !== 'number') return;
+    tx = (x / window.innerWidth) * 100;
+    ty = (y / window.innerHeight) * 100;
+    if (!raf) raf = requestAnimationFrame(apply);
+  }
+  if (hasFinePointer){
+    window.addEventListener('pointermove', onMove, { passive:true });
+  } else {
+    // On touch devices there's no persistent pointer, so drift the
+    // highlight slowly across the top of the panels instead.
+    let t = 0;
+    setInterval(()=>{
+      t += 0.008;
+      tx = 50 + Math.sin(t) * 40;
+      ty = 10 + Math.cos(t * 0.6) * 10;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, 60);
+  }
+})();
+</script>
+</body>
+</html>
